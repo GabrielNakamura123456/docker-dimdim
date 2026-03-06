@@ -1,0 +1,25 @@
+services:
+
+  db:
+    image: postgres:16
+    container_name: dimdim_db
+    environment:
+      POSTGRES_DB: dimdim
+      POSTGRES_USER: dimdim
+      POSTGRES_PASSWORD: dimdim123
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: always
+
+  app:
+    image: nginx:latest
+    container_name: dimdim_app
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+volumes:
+  db_data:
